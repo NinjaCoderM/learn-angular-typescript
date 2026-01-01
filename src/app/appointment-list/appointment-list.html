@@ -1,4 +1,12 @@
- @for (appointment of appointments; track appointment.id){
-   <p>{{appointment.title}}</p>
- }
+<div>
+  <input [(ngModel)]="newAppointmentTitle" placeholder="Appointment description">
+  <input [(ngModel)]="newAppointmentDate" type="date" >
+  <button (click)="addAppointment()">Add</button>
+</div>
+
+  <ul>
+    @for (appointment of appointments; track appointment.id){
+      <li>{{appointment.title}} {{appointment.date | date:'dd.MM.yyyy HH:mm'}} <button (click)="delAppointment(appointment.id)">Delete</button></li>
+    }
+  </ul>
 
