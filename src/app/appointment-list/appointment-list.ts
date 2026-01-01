@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Appointment} from '../model/appointment';
 import {FormsModule} from '@angular/forms';
 import {DatePipe} from '@angular/common';
@@ -12,10 +12,17 @@ import {DatePipe} from '@angular/common';
   templateUrl: './appointment-list.html',
   styleUrl: './appointment-list.css',
 })
-export class AppointmentList {
+export class AppointmentList implements OnInit {
+
   newAppointmentTitle = ""
   newAppointmentDate = new Date().toISOString().substring(0, 10);
   appointments: Appointment[] = []
+  ngOnInit() {
+    const stored = localStorage.getItem('appointments');
+    if (stored) {
+      this.appointments = JSON.parse(stored);
+    }
+  }
   addAppointment(){
     if(this.newAppointmentTitle.trim().length && this.newAppointmentDate){
       const [y, m, d] = this.newAppointmentDate.split('-').map(Number);
@@ -23,10 +30,12 @@ export class AppointmentList {
       this.appointments.push({id: crypto.randomUUID(), title: this.newAppointmentTitle, date: localDate})
       this.newAppointmentDate = new Date().toISOString().substring(0, 10);
       this.newAppointmentTitle = "";
+      localStorage.setItem('appointments', JSON.stringify(this.appointments));
     }
   }
 
   delAppointment(id: string) {
     this.appointments = this.appointments.filter(appointment => appointment.id !== id);
+    localStorage.setItem('appointments', JSON.stringify(this.appointments));
   }
 }
