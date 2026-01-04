@@ -41,7 +41,7 @@ export class ReservationForm implements OnInit {
       let reservation = this.reservationService.getReservation(id)
 
       if(reservation)
-        this.reservationForm.patchValue(reservation)
+        this.reservationForm.patchValue(reservation) // Reservation setzen
     }
   }
 

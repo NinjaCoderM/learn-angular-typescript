@@ -6,5 +6,6 @@ import {ReservationList} from './reservation/reservation-list/reservation-list';
 export const routes: Routes = [
   {path: "", component:  Home},
   {path: "list", component:  ReservationList},
-  {path: "new", component:  ReservationForm}
+  {path: "new", component:  ReservationForm},
+  {path: "edit/:id", component:  ReservationForm},
 ];

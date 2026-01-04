@@ -1,11 +1,26 @@
 import { Component } from '@angular/core';
+import {ReservationService} from '../service/reservation-service';
+import {ReservationModel} from '../model/reservation-model';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-reservation-list',
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './reservation-list.html',
   styleUrl: './reservation-list.css',
 })
 export class ReservationList {
+  reservations: ReservationModel[] = [];
 
+  constructor(private reservationService: ReservationService){}
+
+  ngOnInit(): void {
+    this.reservations = this.reservationService.getReservations();
+  }
+
+  deleteReservation(id: string){
+    this.reservationService.deleteReservation(id);
+  }
 }
