@@ -54,6 +54,7 @@ export class ReservationForm implements OnInit {
 
       if(id){
         // Update
+        reservation.id = id
         this.reservationService.updateReservation(id, reservation)
       } else {
         // New

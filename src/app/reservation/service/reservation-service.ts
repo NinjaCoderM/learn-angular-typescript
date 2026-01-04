@@ -24,7 +24,7 @@ export class ReservationService {
 
   addReservation(reservation: ReservationModel): void {
 
-    reservation.id = Date.now().toString();
+    reservation.id = crypto.randomUUID()
 
     this.reservations.push(reservation);
     localStorage.setItem("reservations", JSON.stringify(this.reservations));
