@@ -38,10 +38,11 @@ export class ReservationForm implements OnInit {
     let id = this.activatedRoute.snapshot.paramMap.get('id')
 
     if(id){
-      let reservation = this.reservationService.getReservation(id)
-
-      if(reservation)
-        this.reservationForm.patchValue(reservation) // Reservation setzen
+      this.reservationService.getReservation(id).subscribe({
+        next: res => {
+          this.reservationForm.patchValue(res)
+        }
+      })
     }
   }
 

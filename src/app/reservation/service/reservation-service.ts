@@ -11,7 +11,6 @@ export class ReservationService {
   constructor(private http: HttpClient) {}
 
   private apiUrl = "http://localhost:3001";
-  private reservations: ReservationModel[] = [];
 
 
   getReservations(): Observable<ReservationModel[]> {
@@ -23,24 +22,47 @@ export class ReservationService {
     );
   }
 
-  getReservation(id: string): ReservationModel | undefined {
-    return this.reservations.find(res => res.id === id);
+  getReservation(id: string): Observable<ReservationModel> {
+    return this.http.get<ReservationModel>(this.apiUrl + "/reservation/"+id).pipe(
+        catchError(error => {
+          console.error('API Fehler', error);
+          return throwError(() => error);
+        })
+    );
   }
 
   addReservation(reservation: ReservationModel): void {
 
     reservation.id = crypto.randomUUID()
 
-    this.reservations.push(reservation);
+    this.http.post(this.apiUrl + "/reservation/", reservation, { responseType: 'text' }).pipe(
+        catchError(error => {
+          console.error('API Fehler', error);
+          return throwError(() => error);
+        })
+    ).subscribe({
+      next: res => console.log(res), // "Created"
+      error: err => console.error(err)
+    });
+
   }
 
-  deleteReservation(id: string): void {
-    let index = this.reservations.findIndex(res => res.id === id);
-    this.reservations.splice(index,1)
+  deleteReservation(id: string): Observable<void> {
+    return this.http.delete<void>(this.apiUrl +  "/reservation/"+id).pipe(
+        catchError(error => {
+          console.error('API Fehler', error);
+          return throwError(() => error);
+        })
+    );
   }
 
   updateReservation(id: string, updatedReservation: ReservationModel): void {
-    let index = this.reservations.findIndex(res => res.id === id);
-    this.reservations[index] = updatedReservation;
+    console.log(updatedReservation);
+    this.http.put<ReservationModel>(this.apiUrl +  "/reservation/"+id, updatedReservation).pipe(
+        catchError(error => {
+          console.error('API Fehler', error);
+          return throwError(() => error);
+        })
+    ).subscribe();
   }
 }

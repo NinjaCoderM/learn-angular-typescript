@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit, signal} from '@angular/core';
 import {ReservationService} from '../service/reservation-service';
 import {ReservationModel} from '../model/reservation-model';
 import {RouterLink} from '@angular/router';
@@ -11,25 +11,21 @@ import {RouterLink} from '@angular/router';
   templateUrl: './reservation-list.html',
   styleUrl: './reservation-list.css',
 })
-export class ReservationList {
+export class ReservationList implements OnInit {
   reservations: ReservationModel[] = [];
-
+  loading = signal(true);
   constructor(private reservationService: ReservationService){}
 
   ngOnInit(): void {
-    this.reservationService.getReservations().subscribe({
-      next: res => {
-        if (!Array.isArray(res)) {
-          console.error('Unerwartete Antwort vom Server', res);
-          return;
-        }
-        this.reservations = res;
-      },
-      error: err => console.error('HTTP Fehler', err)
-    })
+    this.reservationService.getReservations().subscribe(res => {
+      this.reservations = res;
+      this.loading.set(false);
+      console.log("loading false");
+      console.log(this.reservations);
+    });
   }
 
   deleteReservation(id: string){
-    this.reservationService.deleteReservation(id);
+    this.reservationService.deleteReservation(id).subscribe(()=>console.log('Reservation Deleted', id));
   }
 }
