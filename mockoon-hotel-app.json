@@ -17,9 +17,133 @@
       "responses": [
         {
           "uuid": "d2b19d38-02de-414e-91ec-ce749cda1d8d",
-          "body": "[\n{\n  \"id\": \"aaaa\",\n  \"guestName\": \"Martin\",\n  \"guestEmail\": \"m@m.m\",\n  \"roomNumber\": 100,\n  \"checkInDate\": \"2026-01-06\",\n  \"checkOutDate\": \"2026-01-07\"\n}  ,\n{\n  \"id\": \"bbbb\",\n  \"guestName\": \"Mertel\",\n  \"guestEmail\": \"mertel@m.m\",\n  \"roomNumber\": 105,\n  \"checkInDate\": \"2026-01-06\",\n  \"checkOutDate\": \"2026-01-07\"\n}  \n]",
+          "body": "[\n  {\n    \"id\": \"aaaa\",\n    \"guestName\": \"Martin\",\n    \"guestEmail\": \"m@m.m\",\n    \"roomNumber\": 100,\n    \"checkInDate\": \"2026-01-06\",\n    \"checkOutDate\": \"2026-01-07\"\n  },\n  {\n    \"id\": \"bbbb\",\n    \"guestName\": \"Mertel\",\n    \"guestEmail\": \"mertel@m.m\",\n    \"roomNumber\": 105,\n    \"checkInDate\": \"2026-01-06\",\n    \"checkOutDate\": \"2026-01-07\"\n  }\n]",
           "latency": 0,
           "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "05b97ed0-b30b-413e-b0a0-599277cfff83",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "reservation/:id",
+      "responses": [
+        {
+          "uuid": "4017f7f0-33af-465e-b7d8-06fcbafceaec",
+          "body": "{\n  \"id\": \"aaaa\",\n  \"guestName\": \"Martin\",\n  \"guestEmail\": \"m@m.m\",\n  \"roomNumber\": 100,\n  \"checkInDate\": \"2026-01-06\",\n  \"checkOutDate\": \"2026-01-07\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "0d84de2a-4d07-4114-b278-8aefc7535147",
+      "type": "http",
+      "documentation": "",
+      "method": "delete",
+      "endpoint": "reservation/:id",
+      "responses": [
+        {
+          "uuid": "f731a3a0-4e77-4774-8d5a-863b4e8fa784",
+          "body": "Content removed",
+          "latency": 0,
+          "statusCode": 204,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "72434a47-a81c-49e1-a275-0b8d03cbd589",
+      "type": "http",
+      "documentation": "",
+      "method": "put",
+      "endpoint": "reservation/:id",
+      "responses": [
+        {
+          "uuid": "b0aee256-3a71-4178-b499-dad0aee65cb4",
+          "body": "{\n  \"id\": \"aaaa\",\n  \"guestName\": \"Martin\",\n  \"guestEmail\": \"m@m.m\",\n  \"roomNumber\": 100,\n  \"checkInDate\": \"2026-01-06\",\n  \"checkOutDate\": \"2026-01-07\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "3de451f7-8b61-4169-abd8-0d5afef0221d",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "reservation",
+      "responses": [
+        {
+          "uuid": "b31953d2-6614-4235-89d5-bc922d1c6946",
+          "body": "Created",
+          "latency": 0,
+          "statusCode": 201,
           "label": "",
           "headers": [],
           "bodyType": "INLINE",
@@ -44,6 +168,22 @@
     {
       "type": "route",
       "uuid": "4decaba5-b8f2-452a-a4fb-053272552987"
+    },
+    {
+      "type": "route",
+      "uuid": "05b97ed0-b30b-413e-b0a0-599277cfff83"
+    },
+    {
+      "type": "route",
+      "uuid": "0d84de2a-4d07-4114-b278-8aefc7535147"
+    },
+    {
+      "type": "route",
+      "uuid": "72434a47-a81c-49e1-a275-0b8d03cbd589"
+    },
+    {
+      "type": "route",
+      "uuid": "3de451f7-8b61-4169-abd8-0d5afef0221d"
     }
   ],
   "proxyMode": false,
