@@ -1,1 +1,4 @@
-<p>product-list works!</p>
+
+@for (product of products ; track product.id) {
+  <p>{{product.name}}</p>
+}
