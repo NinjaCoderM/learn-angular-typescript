@@ -17,7 +17,16 @@ export class ReservationList {
   constructor(private reservationService: ReservationService){}
 
   ngOnInit(): void {
-    this.reservations = this.reservationService.getReservations();
+    this.reservationService.getReservations().subscribe({
+      next: res => {
+        if (!Array.isArray(res)) {
+          console.error('Unerwartete Antwort vom Server', res);
+          return;
+        }
+        this.reservations = res;
+      },
+      error: err => console.error('HTTP Fehler', err)
+    })
   }
 
   deleteReservation(id: string){

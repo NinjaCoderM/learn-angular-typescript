@@ -1,0 +1,94 @@
+{
+  "uuid": "4351d394-1285-4746-b7ad-5a48482632fa",
+  "lastMigration": 33,
+  "name": "Mockoon hotel app",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "4decaba5-b8f2-452a-a4fb-053272552987",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "reservations",
+      "responses": [
+        {
+          "uuid": "d2b19d38-02de-414e-91ec-ce749cda1d8d",
+          "body": "[\n{\n  \"id\": \"aaaa\",\n  \"guestName\": \"Martin\",\n  \"guestEmail\": \"m@m.m\",\n  \"roomNumber\": 100,\n  \"checkInDate\": \"2026-01-06\",\n  \"checkOutDate\": \"2026-01-07\"\n}  ,\n{\n  \"id\": \"bbbb\",\n  \"guestName\": \"Mertel\",\n  \"guestEmail\": \"mertel@m.m\",\n  \"roomNumber\": 105,\n  \"checkInDate\": \"2026-01-06\",\n  \"checkOutDate\": \"2026-01-07\"\n}  \n]",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "4decaba5-b8f2-452a-a4fb-053272552987"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
