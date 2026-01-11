@@ -35,3 +35,12 @@ body {
   margin: 0;
   height: 100%;
 }
+@include mat.core(); // Core Styles laden
+
+// Toolbar override direkt auf Primary-Farbe setzen
+:root {
+  @include mat.toolbar-overrides((
+    container-background-color: #1976d2, // gewünschtes Blau
+    container-text-color: white,      // Schriftfarbe
+  ));
+}

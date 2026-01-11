@@ -6,8 +6,7 @@ import {
   MatCardSubtitle, MatCardTitle
 
 } from '@angular/material/card';
-import {Observable, of} from 'rxjs';
-import {AsyncPipe, CurrencyPipe} from '@angular/common';
+import { CurrencyPipe} from '@angular/common';
 
 @Component({
   selector: 'app-product-list',
@@ -17,7 +16,6 @@ import {AsyncPipe, CurrencyPipe} from '@angular/common';
     MatCardContent,
     MatCardTitle,
     MatCardImage,
-    AsyncPipe,
     CurrencyPipe,
   ],
   templateUrl: './product-list.html',
