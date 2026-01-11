@@ -1,0 +1,14 @@
+<div class="container-sm">
+  <h1>Your cart</h1>
+  <mat-card>
+    <mat-list>
+      @for(cart of cartItems(); track cart.id){
+        <mat-list-item>
+          <span matListItemTitle>{{cart.name}}</span>
+          <span matListItemLine>{{cart.price | currency:'EUR'}}</span>
+        </mat-list-item>
+      }
+    </mat-list>
+  </mat-card>
+
+</div>

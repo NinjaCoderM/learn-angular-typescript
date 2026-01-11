@@ -1,0 +1,25 @@
+import {Component, OnInit, signal} from '@angular/core';
+import {Cart} from '../service/cart';
+import {Product} from '../../product/module/product';
+import {MatListModule} from '@angular/material/list';
+import {MatCardModule} from '@angular/material/card';
+import {CurrencyPipe} from '@angular/common';
+
+@Component({
+  selector: 'app-cart-view',
+  imports: [
+    MatListModule,
+    MatCardModule,
+    CurrencyPipe
+  ],
+  templateUrl: './cart-view.html',
+  styleUrl: './cart-view.css',
+})
+export class CartView implements OnInit {
+  cartItems = signal<Product[]>([])
+  constructor(private cart: Cart){}
+
+  ngOnInit(): void {
+    this.cart.getCartItems().subscribe(data=> this.cartItems.set(data))
+  }
+}
