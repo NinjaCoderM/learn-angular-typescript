@@ -3,7 +3,7 @@
   <h2 class="section-title">Our latest collection</h2>
   <div class="flex-container">
     @for (product of products(); track product?.id) {
-      <mat-card class="product-card" appearance="outlined" >
+      <mat-card class="product-card" appearance="outlined" (click)="addToCart(product)" )>
         <img mat-card-image [src]="'assets/images/' + product.image_url" alt="{{product.name}}">
         <mat-card-content>
           <mat-card-title>{{ product.name }}</mat-card-title>

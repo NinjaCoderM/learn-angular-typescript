@@ -7,6 +7,8 @@ import {
 
 } from '@angular/material/card';
 import { CurrencyPipe} from '@angular/common';
+import {Cart} from '../../cart/service/cart';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-product-list',
@@ -23,7 +25,7 @@ import { CurrencyPipe} from '@angular/common';
 })
 export class ProductList implements OnInit {
   products = signal<Product[]>([]);
-    constructor(private productService: ProductService) { }
+    constructor(private productService: ProductService, private cartService: Cart, private snackBar: MatSnackBar) { }
     ngOnInit(): void {
       this.productService.getProducts().subscribe({
         next: products => {
@@ -33,5 +35,16 @@ export class ProductList implements OnInit {
           console.error('Fehler im Component', err);
         }
       })
+    }
+    addToCart(product: Product) {
+      this.cartService.addToCart(product).subscribe({
+        next: () => {
+            this.snackBar.open(`Added to cart: ${product.name}`, "", {
+              duration: 2000,
+              horizontalPosition: 'right',
+              verticalPosition:'top'
+            })
+        }
+      });
     }
 }
