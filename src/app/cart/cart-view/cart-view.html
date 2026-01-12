@@ -12,6 +12,13 @@
         <span class="price" matListItemTitle>--------------------------------------</span>
         <span class="price" matListItemLine>Summe {{totalSum() | currency:'EUR'}}</span>
       </mat-list-item>
+      <mat-list-item>
+        <button mat-flat-button> Clear </button>
+      </mat-list-item>
+      <mat-list-item>
+        <button mat-raised-button class="dark-red-checkout"> Checkout </button>
+        <!--Material sucks -> <button mat-raised-button color="accent"> Checkout </button>-->
+      </mat-list-item>
     </mat-list>
   </mat-card>
 

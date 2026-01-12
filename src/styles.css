@@ -16,4 +16,14 @@ body{
   margin: auto;
 }
 
+.dark-red-checkout {
+  background-color: #cc2c6f !important;
+  color: white !important;
+  border-radius: 4px; /* optional */
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
 
+.dark-red-checkout:hover {
+  background-color: #cf689c !important;
+}

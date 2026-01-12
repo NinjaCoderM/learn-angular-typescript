@@ -4,13 +4,15 @@ import {Product} from '../../product/module/product';
 import {MatListModule} from '@angular/material/list';
 import {MatCardModule} from '@angular/material/card';
 import {CurrencyPipe} from '@angular/common';
+import {MatButtonModule} from '@angular/material/button';
 
 @Component({
   selector: 'app-cart-view',
   imports: [
     MatListModule,
     MatCardModule,
-    CurrencyPipe
+    CurrencyPipe,
+    MatButtonModule
   ],
   templateUrl: './cart-view.html',
   styleUrl: './cart-view.css',

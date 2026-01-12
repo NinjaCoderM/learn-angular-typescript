@@ -17,6 +17,14 @@ html {
     density: 0,
   ));
 }
+//Material sucks
+/*button[mat-raised-button][color="accent"] {
+  --mdc-filled-button-container-color: green;
+  --mdc-filled-button-label-text-color: white;
+
+  --mdc-filled-button-hover-state-layer-color: rgba(255,255,255,0.08);
+  --mdc-filled-button-active-state-layer-color: rgba(255,255,255,0.12);
+}*/
 
 body {
   // Default the application to a light color theme. This can be changed to
