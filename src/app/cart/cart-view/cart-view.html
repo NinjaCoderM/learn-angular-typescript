@@ -8,6 +8,10 @@
           <span matListItemLine>{{cart.price | currency:'EUR'}}</span>
         </mat-list-item>
       }
+      <mat-list-item>
+        <span class="price" matListItemTitle>--------------------------------------</span>
+        <span class="price" matListItemLine>Summe {{totalSum() | currency:'EUR'}}</span>
+      </mat-list-item>
     </mat-list>
   </mat-card>
 

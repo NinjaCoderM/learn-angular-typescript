@@ -1,4 +1,4 @@
-import {Component, OnInit, signal} from '@angular/core';
+import {Component, computed, OnInit, signal} from '@angular/core';
 import {Cart} from '../service/cart';
 import {Product} from '../../product/module/product';
 import {MatListModule} from '@angular/material/list';
@@ -17,6 +17,9 @@ import {CurrencyPipe} from '@angular/common';
 })
 export class CartView implements OnInit {
   cartItems = signal<Product[]>([])
+  totalSum = computed(() =>
+    this.cartItems().reduce((sum, item) => sum + item.price, 0)
+  );
   constructor(private cart: Cart){}
 
   ngOnInit(): void {
