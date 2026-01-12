@@ -27,4 +27,10 @@ export class CartView implements OnInit {
   ngOnInit(): void {
     this.cart.getCartItems().subscribe(data=> this.cartItems.set(data))
   }
+  clearCart(): void {
+    this.cart.clearCart().subscribe();
+  }
+  checkout(): void {
+    this.cart.checkout(this.cartItems()).subscribe();
+  }
 }

@@ -48,7 +48,7 @@
       "responses": [
         {
           "uuid": "cb6d2816-d358-485e-ad28-b8b91f879b78",
-          "body": "[\r\n    {\r\n        \"id\": 3,\r\n        \"name\": \"Iguana\",\r\n        \"price\": 49,\r\n        \"image_url\": \"Product_03.jpg\"\r\n    },\r\n    {\r\n        \"id\": 3,\r\n        \"name\": \"Iguana\",\r\n        \"price\": 49,\r\n        \"image_url\": \"Product_03.jpg\"\r\n    },\r\n    {\r\n        \"id\": 9,\r\n        \"name\": \"Cat 2\",\r\n        \"price\": 79,\r\n        \"image_url\": \"Product_09.jpg\"\r\n    },\r\n    {\r\n        \"id\": 10,\r\n        \"name\": \"Deer Stag\",\r\n        \"price\": 99,\r\n        \"image_url\": \"Product_10.jpg\"\r\n    }\r\n]\r\n",
+          "body": "[\r\n    {\r\n        \"id\": 3,\r\n        \"name\": \"Iguana\",\r\n        \"price\": 49,\r\n        \"image_url\": \"Product_03.jpg\"\r\n    },\r\n    {\r\n        \"id\": 9,\r\n        \"name\": \"Cat 2\",\r\n        \"price\": 79,\r\n        \"image_url\": \"Product_09.jpg\"\r\n    },\r\n    {\r\n        \"id\": 10,\r\n        \"name\": \"Deer Stag\",\r\n        \"price\": 99,\r\n        \"image_url\": \"Product_10.jpg\"\r\n    }\r\n]\r\n",
           "latency": 0,
           "statusCode": 200,
           "label": "",
@@ -131,6 +131,37 @@
       "responseMode": null,
       "streamingMode": null,
       "streamingInterval": 0
+    },
+    {
+      "uuid": "341cecda-1aeb-423f-9623-bfcbfbd0f9a8",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "checkout",
+      "responses": [
+        {
+          "uuid": "ca0eb4b0-14a9-4d5c-a6c2-6521fc34991b",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
     }
   ],
   "rootChildren": [
@@ -149,6 +180,10 @@
     {
       "type": "route",
       "uuid": "59a081b2-b730-4713-af62-00f310021813"
+    },
+    {
+      "type": "route",
+      "uuid": "341cecda-1aeb-423f-9623-bfcbfbd0f9a8"
     }
   ],
   "proxyMode": false,

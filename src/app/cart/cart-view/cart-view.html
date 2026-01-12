@@ -14,12 +14,12 @@
       </mat-list-item>
       <mat-list-item>
         <div class="button-row" style="display: flex;">
-          <button mat-flat-button style="margin-left: auto;"> Clear </button>
+          <button mat-flat-button (click)="clearCart()" style="margin-left: auto;"> Clear </button>
         </div>
       </mat-list-item>
       <mat-list-item>
         <div class="button-row" style="display: flex;">
-          <button mat-raised-button class="dark-red-checkout" style="margin-left: auto;">
+          <button mat-raised-button (click)="checkout()" class="dark-red-checkout" style="margin-left: auto;">
             Checkout
           </button>
         </div>

@@ -19,5 +19,8 @@ export class Cart {
   clearCart(): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/cart`)
   }
+  checkout(products: Product[]): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/checkout`, products)
+  }
 
 }
