@@ -11,6 +11,7 @@ import {Cart} from '../../cart/service/cart';
 import {MatSnackBar} from '@angular/material/snack-bar';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
 
 @Component({
   selector: 'app-product-list',
@@ -23,6 +24,7 @@ import {MatInputModule} from '@angular/material/input';
     CurrencyPipe,
     MatFormFieldModule,
     MatInputModule,
+    MatSelectModule,
   ],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
@@ -30,7 +32,22 @@ import {MatInputModule} from '@angular/material/input';
 export class ProductList implements OnInit {
   products = signal<Product[]>([]);
   searchTerm = signal<string>('');
-  filteredProducts= computed(() => this.products().filter(p => p.name.toLowerCase().includes(this.searchTerm())) )
+  sortOrder = signal<'asc' | 'desc' | 'none'>('none');
+  filteredProducts= computed(() =>
+    {
+      const result = this.products()
+        .filter(p => p.name.toLowerCase().includes(this.searchTerm().toLowerCase()));
+
+      // Bedingtes Sortieren
+      if (this.sortOrder() === 'asc') {
+        return result.sort((a, b) => a.price - b.price);
+      } else if (this.sortOrder() === 'desc') {
+        return result.sort((a, b) => b.price - a.price);
+      } else {
+        return result; // keine Sortierung
+      }
+    }
+  )
     constructor(private productService: ProductService, private cartService: Cart, private snackBar: MatSnackBar) { }
     ngOnInit(): void {
       this.productService.getProducts().subscribe({
@@ -56,5 +73,8 @@ export class ProductList implements OnInit {
     applyFilter(event: Event) {
       let searchTerm = (event.target as HTMLInputElement).value;
       this.searchTerm.set(searchTerm.toLowerCase());
+    }
+    sortProducts(sortValue: 'asc' | 'desc' | 'none'){
+      this.sortOrder.set(sortValue);
     }
 }

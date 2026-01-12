@@ -3,6 +3,13 @@
   <mat-form-field>
     <input type="text" matInput (keyup)="applyFilter($event)" placeholder="Search">
   </mat-form-field>
+  <mat-form-field>
+    <mat-select (selectionChange)="sortProducts($event.value)" placeholder="Sort">
+       <mat-option value="none">Sort Price: None</mat-option>
+       <mat-option value="asc">Sort Price: Up</mat-option>
+       <mat-option value="desc">Sort Price: Down</mat-option>
+    </mat-select>
+  </mat-form-field>
   <div class="flex-container">
     @for (product of filteredProducts(); track product?.id) {
       <mat-card class="product-card" appearance="outlined" (click)="addToCart(product)" )>
