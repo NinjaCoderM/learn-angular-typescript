@@ -1,1 +1,15 @@
-<p>book-list works!</p>
+<h1>Books</h1>
+<ul>
+@for(book of books(); track book.id){
+  <li>
+    {{ book.title }} – {{ book.author }}
+    <button (click)="removeBook(book.id)">X</button>
+  </li>
+}
+</ul>
+<h2>Create a new book</h2>
+<div>
+  <input #bookTitle type="text" placeholder="Book Title">
+  <input #bookAuthor type="text" placeholder="Book Author">
+  <button (click)="addBook(bookTitle.value, bookAuthor.value)">Add Book</button>
+</div>

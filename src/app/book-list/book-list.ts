@@ -16,10 +16,12 @@ export class BookList {
   constructor(private store: Store) {
     this.books = this.store.selectSignal(bookFeature.selectBooks);
   }
-   addBook(id: string, title: string, author: string) {
-      this.store.dispatch(AddBook({id, title, author}));//crypto.randomUUID()
+   addBook(title: string, author: string) {
+      this.store.dispatch(AddBook({id: crypto.randomUUID(), title, author}));
    }
    removeBook(bookId: string) {
      this.store.dispatch(RemoveBook({bookId}));
    }
+
+
 }
