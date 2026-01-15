@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import {Component, Signal} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {Book} from '../models/book';
 import {AddBook, RemoveBook} from '../books/book.actions';
+import {bookFeature} from '../books/book.feature';
 
 @Component({
   selector: 'app-book-list',
@@ -10,10 +11,13 @@ import {AddBook, RemoveBook} from '../books/book.actions';
   styleUrl: './book-list.css',
 })
 export class BookList {
-   constructor(private store: Store<{books: Book[]}>) {
-   }
+  readonly books: Signal<Book[]>
+
+  constructor(private store: Store) {
+    this.books = this.store.selectSignal(bookFeature.selectBooks);
+  }
    addBook(id: string, title: string, author: string) {
-      this.store.dispatch(AddBook({id, title, author}));
+      this.store.dispatch(AddBook({id, title, author}));//crypto.randomUUID()
    }
    removeBook(bookId: string) {
      this.store.dispatch(RemoveBook({bookId}));

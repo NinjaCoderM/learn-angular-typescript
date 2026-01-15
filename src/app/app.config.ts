@@ -2,12 +2,12 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import {provideState} from '@ngrx/store';
-import {BookReducer} from './books/book.reducer';
+import {bookFeature} from './books/book.feature';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideState('book', BookReducer)
+    provideState(bookFeature)
   ]
 };
